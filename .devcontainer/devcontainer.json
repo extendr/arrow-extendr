@@ -1,0 +1,13 @@
+{
+  "name": "arrow-extendr (Rust + R)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": ["rust-lang.rust-analyzer"]
+    }
+  },
+  "postCreateCommand": ["just", "--list"]
+}
