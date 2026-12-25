@@ -14,6 +14,28 @@ Arrow memory is exchanged via the [Arrow C Data Interface](https://arrow.apache.
 | `polars-53` | Polars interop for polars-core 0.53 |
 | `polars-51` | Polars interop for polars-core 0.51 |
 
+## Development container
+
+With Docker and the VS Code Dev Containers extension installed, open the
+repository root and run **Dev Containers: Reopen in Container**. The first
+build needs network access to fetch the image, tools, and R packages.
+The build checks that `nanoarrow`, `wk`, and `geoarrow` load. After creation,
+`just --list` shows the available recipes without compiling the crate.
+
+To check the feature matrix and run the v58 integration tests inside the container:
+
+```sh
+just check-all
+cargo test --features geoarrow-08
+```
+
+Each checkout carries its own configuration. Keep Rust crate versions in
+[Cargo.toml](Cargo.toml). For a new release, compare the toolchain and R
+requirements with [CI](.github/workflows/check-features.yml), update the base
+image or packages in [.devcontainer/Dockerfile](.devcontainer/Dockerfile) as
+needed, and run **Dev Containers: Rebuild Container**. The image tag and CRAN
+packages track updates, so clean builds can pick up newer versions.
+
 ## Motivating Example
 
 Say we have the following `DBI` connection which we will send requests to using arrow.
