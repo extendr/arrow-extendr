@@ -4,7 +4,7 @@
 //! `to_arrow_robj()` and `into_arrow_robj()` respectively. The former
 //! takes a reference to self whereas the latter consumes self.
 //!
-//! Prefer `to_arrow_robj()` for all structs except `ArrowArrayStreamReader`.
+//! Prefer `to_arrow_robj()` for all structs except `RecordBatchStreamReader`.
 //!
 //! ```ignore
 //! fn array_to_robj() -> Result<Robj> {
@@ -21,14 +21,14 @@
 //! | `DataType`               |`nanoarrow_schema`       |
 //! | `Schema`                 |`nanoarrow_schema`       |
 //! | `RecordBatch`            |`nanoarrow_array_stream` |
-//! | `ArrowArrayStreamReader` |`nanoarrow_array_stream` |
+//! | `RecordBatchStreamReader` |`nanoarrow_array_stream` |
 //!
 use arrow::{
     array::{Array, ArrayData, PrimitiveArray},
     datatypes::{ArrowPrimitiveType, DataType, Field, Schema, SchemaBuilder},
     error::ArrowError,
     ffi::{FFI_ArrowSchema, to_ffi},
-    ffi_stream::{ArrowArrayStreamReader, FFI_ArrowArrayStream},
+    ffi_stream::{FFI_ArrowArrayStream, RecordBatchStreamReader},
     record_batch::{RecordBatch, RecordBatchIterator, RecordBatchReader},
 };
 use extendr_api::{error::Result, prelude::*};
@@ -105,13 +105,13 @@ impl<T: ArrowPrimitiveType> IntoArrowRobj for PrimitiveArray<T> {
     }
 }
 
-/// Function that will take an ArrowArrayStreamReader and turn into Robj
-fn to_arrow_robj_stream_reader(reader: ArrowArrayStreamReader) -> Result<Robj> {
+/// Function that will take a RecordBatchStreamReader and turn into Robj
+fn to_arrow_robj_stream_reader(reader: RecordBatchStreamReader) -> Result<Robj> {
     let stream = FFI_ArrowArrayStream::new(Box::new(reader));
     Ok(crate::nanoarrow::array_stream_to_robj(stream))
 }
 
-impl IntoArrowRobj for ArrowArrayStreamReader {
+impl IntoArrowRobj for RecordBatchStreamReader {
     fn into_arrow_robj(self) -> Result<Robj> {
         to_arrow_robj_stream_reader(self)
     }
