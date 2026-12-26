@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["cargo"],
+  "rangeStrategy": "replace",
+  "packageRules": [
+    {
+      "matchPackageNames": ["*"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["arrow", "geoarrow-array", "geoarrow-schema"],
+      "enabled": true,
+      "groupName": "arrow",
+      "separateMajorMinor": false
+    },
+    {
+      "matchDepNames": ["polars-core"],
+      "enabled": true,
+      "groupName": "polars"
+    }
+  ]
+}
