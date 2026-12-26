@@ -1,7 +1,7 @@
 use arrow::{
     array::{Array, ArrayData, Int32Array},
     datatypes::{DataType, Field, Schema},
-    ffi_stream::{ArrowArrayStreamReader, FFI_ArrowArrayStream},
+    ffi_stream::{FFI_ArrowArrayStream, RecordBatchStreamReader},
     record_batch::{RecordBatch, RecordBatchIterator, RecordBatchReader},
 };
 use arrow_extendr::{FromArrowRobj, IntoArrowRobj, ToArrowRobj};
@@ -118,7 +118,7 @@ fn test_roundtrip_vec_record_batch() -> anyhow::Result<()> {
             .into_arrow_robj()
             .map_err(|e| Error::Other(e.to_string()))?;
 
-        let result = ArrowArrayStreamReader::from_arrow_robj(&robj)
+        let result = RecordBatchStreamReader::from_arrow_robj(&robj)
             .map_err(|e| Error::Other(e.to_string()))?
             .collect::<Result<Vec<_>, _>>()
             .map_err(|e| Error::Other(e.to_string()))?;
@@ -146,13 +146,13 @@ fn test_roundtrip_arrow_array_stream_reader() -> anyhow::Result<()> {
         let iter = RecordBatchIterator::new(vec![Ok(batch.clone())], schema);
         let stream = FFI_ArrowArrayStream::new(Box::new(iter) as Box<dyn RecordBatchReader + Send>);
         let reader =
-            ArrowArrayStreamReader::try_new(stream).map_err(|e| Error::Other(e.to_string()))?;
+            RecordBatchStreamReader::try_new(stream).map_err(|e| Error::Other(e.to_string()))?;
 
         let robj = reader
             .into_arrow_robj()
             .map_err(|e| Error::Other(e.to_string()))?;
 
-        let result = ArrowArrayStreamReader::from_arrow_robj(&robj)
+        let result = RecordBatchStreamReader::from_arrow_robj(&robj)
             .map_err(|e| Error::Other(e.to_string()))?
             .collect::<Result<Vec<_>, _>>()
             .map_err(|e| Error::Other(e.to_string()))?;

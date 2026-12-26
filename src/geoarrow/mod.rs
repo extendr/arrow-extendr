@@ -293,10 +293,10 @@ impl GeoArrowVctr {
             .collect::<Vec<_>>();
 
         // a contiguous ascending run is a slice, which copies nothing
-        if positions.windows(2).all(|w| w[1] == w[0] + 1) {
-            if let Some(first) = positions.first().copied() {
-                return Ok(chunks[chunk].slice(first as usize, positions.len()));
-            }
+        if positions.windows(2).all(|w| w[1] == w[0] + 1)
+            && let Some(first) = positions.first().copied()
+        {
+            return Ok(chunks[chunk].slice(first as usize, positions.len()));
         }
 
         let idx = UInt32Array::from(positions);
