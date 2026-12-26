@@ -15,12 +15,12 @@
 //! | `DataType`               |`nanoarrow_schema` or `arrow::DataType`          |
 //! | `ArrayData`              |`nanoarrow_array` or `arrow::Array`              |
 //! | `RecordBatch`            |`nanoarrow_array_stream` or `arrow::RecordBatch` |
-//! | `ArrowArrayStreamReader` |`nanoarrow_array_stream`                         |
+//! | `RecordBatchStreamReader` |`nanoarrow_array_stream`                         |
 //!
 //! ### Notes
 //!
 //! In the case of creating a `RecordBatch` from a `nanoarrow_array_stream` only
-//! the first chunk is returned. If you expect more than one chunk, use `ArrowArrayStreamReader`.
+//! the first chunk is returned. If you expect more than one chunk, use `RecordBatchStreamReader`.
 //!
 
 use crate::FromArrowRobj;
@@ -28,7 +28,7 @@ use arrow::{
     array::{ArrayData, make_array},
     datatypes::{DataType, Field, Schema},
     ffi::{self, FFI_ArrowArray, FFI_ArrowSchema},
-    ffi_stream::ArrowArrayStreamReader,
+    ffi_stream::RecordBatchStreamReader,
     record_batch::RecordBatch,
 };
 use extendr_api::prelude::*;
@@ -144,12 +144,12 @@ impl FromArrowRobj for ArrayData {
 }
 
 /// If there are more than one RecordBatches in the stream, do not use this.
-/// Use `ArrowArrayStreamReader` instead.
+/// Use `RecordBatchStreamReader` instead.
 impl FromArrowRobj for RecordBatch {
     fn from_arrow_robj(robj: &Robj) -> std::result::Result<Self, anyhow::Error> {
         if robj.inherits("nanoarrow_array_stream") {
             let stream = crate::nanoarrow::c_export_array_stream(robj)?;
-            let res = ArrowArrayStreamReader::try_new(stream)?;
+            let res = RecordBatchStreamReader::try_new(stream)?;
             let r2 = res.into_iter().map(|xi| xi.unwrap()).nth(0).unwrap();
             return Ok(r2);
         }
@@ -187,12 +187,12 @@ impl FromArrowRobj for RecordBatch {
     }
 }
 
-impl FromArrowRobj for ArrowArrayStreamReader {
+impl FromArrowRobj for RecordBatchStreamReader {
     fn from_arrow_robj(robj: &Robj) -> std::result::Result<Self, anyhow::Error> {
         if !robj.inherits("nanoarrow_array_stream") {
             return Err(anyhow::anyhow!("did not find `nanoarrow_array_stream`"));
         }
         let stream = crate::nanoarrow::c_export_array_stream(robj)?;
-        Ok(ArrowArrayStreamReader::try_new(stream)?)
+        Ok(RecordBatchStreamReader::try_new(stream)?)
     }
 }
