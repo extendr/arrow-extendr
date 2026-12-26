@@ -21,10 +21,10 @@ name = "arrow_extendr"
 
 [dependencies]
 anyhow = "1"
-arrow = { version = ">=58, <60", features = ["ffi"], optional = true }
+arrow = { version = "59", features = ["ffi"], optional = true }
 extendr-api = ">=0.8.1"
 extendr-ffi = "0.9.0"
-geoarrow-array = { version = ">=0.8, <0.10", optional = true }
+geoarrow-array = { version = "0.9", optional = true }
 
 [dependencies.polars-core]
 version = "0.53.0"
@@ -75,7 +75,7 @@ optional = true
 anyhow = "1"
 extendr-engine = "0.9.0"
 geo-types = "0.7"
-geoarrow-schema = ">=0.8, <0.10"
+geoarrow-schema = "0.9"
 serial_test = "3"
 
 [features]
