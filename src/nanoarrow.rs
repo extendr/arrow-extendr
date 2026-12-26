@@ -114,7 +114,7 @@ pub(crate) fn c_export_array(array_xptr: &Robj) -> anyhow::Result<FFI_ArrowArray
         return Err(anyhow!("nanoarrow_array pointer is NULL"));
     }
     let mut copy = unsafe { std::ptr::read(ptr) };
-    copy.release = Some(noop_release_array);
+    unsafe { copy.set_release(Some(noop_release_array)) };
     Ok(copy)
 }
 
