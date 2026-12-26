@@ -27,7 +27,7 @@ extendr-ffi = "0.9.0"
 geoarrow-array = { version = "0.10", optional = true }
 
 [dependencies.polars-core]
-version = "0.53.0"
+version = "0.55.0"
 features = [
   "dtype-array",
   "dtype-categorical",
