@@ -1,0 +1,29 @@
+name: Conventional Commits
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional-commits:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install git-sv
+        run: |
+          curl -SsfL https://github.com/thegeeklab/git-sv/releases/download/v3.0.9/git-sv-linux-amd64 -o "$RUNNER_TEMP/git-sv"
+          echo "581318c976b1dfe8ac8bf0e7a6ab9ea61ee62d9a92fd20a5136c97b480d03209  $RUNNER_TEMP/git-sv" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/git-sv"
+
+      - name: Check PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$PR_TITLE" > message.txt
+          "$RUNNER_TEMP/git-sv" validate-commit-message --path . --file message.txt --source message
