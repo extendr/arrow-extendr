@@ -1,0 +1,19 @@
+tag:
+  pattern: "v%d.%d.%d"
+
+release-notes:
+  sections:
+    - name: Breaking Changes
+      section-type: breaking-changes
+    - name: Features
+      section-type: commits
+      commit-types: [feat]
+    - name: Bug Fixes
+      section-type: commits
+      commit-types: [fix]
+
+branches:
+  disable-issue: true
+
+commit-message:
+  types: [build, ci, chore, docs, feat, fix, perf, refactor, revert, style, test]

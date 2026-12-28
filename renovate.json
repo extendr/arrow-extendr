@@ -3,6 +3,7 @@
   "extends": ["config:recommended"],
   "enabledManagers": ["cargo"],
   "rangeStrategy": "replace",
+  "semanticCommits": "enabled",
   "packageRules": [
     {
       "matchPackageNames": ["*"],
